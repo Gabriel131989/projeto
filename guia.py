@@ -75,7 +75,8 @@ while True:
     print("2 - Listar atrações")
     print("3 - Pesquisar atração")
     print("4 - Filtrar por categoria")
-    print("5 - Sair")
+    print("5 - Consultar preço")
+    print("6 - Sair")
 
     opcao = input("Escolha uma opção: ")
 
