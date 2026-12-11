@@ -1,3 +1,6 @@
+import csv
+import lib
+
 def cadastrar_hospedagem(hospedagens):
     nome = input("Digite o nome do hotel:")
     endereco = input("Digite o endereço do hotel: ")
@@ -12,7 +15,6 @@ def cadastrar_hospedagem(hospedagens):
     print("Endereço:", endereco)
     print("Valor total: R$", total)
 
-
 def registrar_gasto(gastos):
     descricao = input("Digite a descrição do gasto: ")
     categoria = input("Digite a categoria: ")
@@ -26,21 +28,22 @@ def registrar_gasto(gastos):
     print("Categoria:", categoria)
     print("Valor: R$", valor)
 
-def calcular_total(gastos):
+
+def calcular_total(hospedagens, gastos):
     total = 0
+
+    for hospedagem in hospedagens:
+        total = total + hospedagem[4]
+
     for gasto in gastos:
         total = total + gasto[2]
 
     print("Total de gastos: R$", total)
+    return total
 
 
-def consultar_orcamento(gastos):
+def consultar_orcamento(total):
     orcamento = float(input("Digite o orçamento inicial da viagem: R$ "))
-
-    total = 0
-
-    for gasto in gastos:
-        total = total + gasto[2]
 
     disponivel = orcamento - total
 
@@ -50,32 +53,108 @@ def consultar_orcamento(gastos):
 
     if disponivel < 0:
         print("Você ultrapassou o orçamento!")
+    elif disponivel == 0:
+        print("Você atingiu o limite do orçamento!")
     else:
         print("Você ainda tem dinheiro disponível!")
 
 
 def salvar_dados(hospedagens, gastos):
-    arquivo = open("hospedagens.csv", "w")
-    
+    arquivo = open("hospedagens.csv", "w", encoding="utf-8", newline="")
+    escritor = csv.writer(arquivo)
+
     for hospedagem in hospedagens:
-        arquivo.write(str(hospedagem) + "\n")
+        escritor.writerow(hospedagem)
 
     arquivo.close()
 
-    arquivo = open("gastos.csv", "w")
+    arquivo = open("gastos.csv", "w", encoding="utf-8", newline="")
+    escritor = csv.writer(arquivo)
 
     for gasto in gastos:
-        arquivo.write(str(gasto) + "\n")
+        escritor.writerow(gasto)
 
     arquivo.close()
 
     print("Dados salvos com sucesso!")
 
-hospedagens = []
-gastos = []
 
-cadastrar_hospedagem(hospedagens)
-registrar_gasto(gastos)
-calcular_total(gastos)
-consultar_orcamento(gastos)
-salvar_dados(hospedagens,gastos)
+def listar_registros(hospedagens, gastos):
+    print("\nHospedagens cadastradas:")
+
+    for hospedagem in hospedagens:
+        print(hospedagem)
+
+    print("\nGastos registrados:")
+
+    for gasto in gastos:
+        print(gasto)
+
+
+def editar_gasto(gastos):
+    descricao = input("Digite o gasto que deseja editar: ")
+
+    for gasto in gastos:
+        if gasto[0] == descricao:
+            gasto[0] = input("Nova descrição: ")
+            gasto[1] = input("Nova categoria: ")
+            gasto[2] = float(input("Novo valor: "))
+            print("Gasto atualizado!")
+            return
+
+    print("Gasto não encontrado!")
+
+
+def excluir_gasto(gastos):
+    descricao = input("Digite o gasto que deseja excluir: ")
+
+    for gasto in gastos:
+        if gasto[0] == descricao:
+            gastos.remove(gasto)
+            print("Gasto excluído!")
+            return
+
+    print("Gasto não encontrado!")
+
+
+def editar_hospedagem(hospedagens):
+    nome = input("Digite o hotel que deseja editar: ")
+
+    for hospedagem in hospedagens:
+        if hospedagem[0] == nome:
+            hospedagem[0] = input("Novo nome: ")
+            hospedagem[1] = input("Novo endereço: ")
+            hospedagem[2] = float(input("Nova diária: "))
+            hospedagem[3] = int(input("Nova quantidade de dias: "))
+            hospedagem[4] = hospedagem[2] * hospedagem[3]
+            print("Hospedagem atualizada!")
+            return
+
+    print("Hospedagem não encontrada!")
+
+
+def excluir_hospedagem(hospedagens):
+    nome = input("Digite o hotel que deseja excluir: ")
+
+    for hospedagem in hospedagens:
+        if hospedagem[0] == nome:
+            hospedagens.remove(hospedagem)
+            print("Hospedagem excluída!")
+            return
+
+    print("Hospedagem não encontrada!")
+
+
+def carregar_registros():
+    hospedagens = lib.carregar_dados("hospedagens.csv")
+    gastos = lib.carregar_dados("gastos.csv")
+
+    for hospedagem in hospedagens:
+        hospedagem[2] = float(hospedagem[2])
+        hospedagem[3] = int(hospedagem[3])
+        hospedagem[4] = float(hospedagem[4])
+
+    for gasto in gastos:
+        gasto[2] = float(gasto[2])
+
+    return hospedagens, gastos
