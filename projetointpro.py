@@ -1,7 +1,6 @@
 
 viagens = []
 
-
 def menu_principal():
     while True:
         print("\n========== ORGANIZADOR DE VIAGENS ==========")
@@ -69,7 +68,6 @@ def consultar_viagens():
         print("Data de volta:", viagem["data_volta"])
 
     print("-----------------------------------------")
-
 
 def editar_viagem():
     print("\n========== EDITAR VIAGEM ==========")
