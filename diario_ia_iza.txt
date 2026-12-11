@@ -1,0 +1,132 @@
+Diário de IA de Introdução a Programação
+Aluna: Izabelly Viana Costa
+Projeto: Organizador de Viagens
+Resposabilidade: Planejamento Financeiro
+ ----------------------------------------------------------------------------------------
+prompt: como faço para cadastrar hospedagens e gastos usando lista
+
+ resposta: Para cadastrar hospedagens e gastos:
+- Crie duas listas vazias: uma para hospedagens e outra para gastos.
+- Utilize input() para solicitar os dados ao usuário.
+- Utilize float() para valores monetários e int() para a quantidade de dias.
+- Agrupe os dados de cada cadastro em uma lista.
+- Utilize append() para adicionar essa lista à lista principal.
+Você pode criar uma função para cadastrar hospedagens e outra para registrar gastos, deixando o código mais organizado.
+
+Comece pelo cadastro de hospedagens e me mande o que conseguiu fazer. Vou te ajudar a corrigir e avançar.
+------------------------------------------------------------------------------------------------------------------
+prompt: for hospedagem in hospedagens:
+        total = total + hospedagem
+oq esta errado
+
+resposta: O erro é que hospedagem representa uma lista inteira, e você está tentando somá-la a uma variável numérica.
+Você precisa acessar apenas o valor total da hospedagem, que está no índice [4].
+Assim, o programa soma somente os valores das hospedagens, e não os demais dados cadastrados.
+---------------------------------------------------------------------------------------------
+prompt: como salvo os dados em csv
+
+resposta: Para salvar os dados em CSV, primeiro importe a biblioteca com import csv. Depois, utilize open() no modo "w" para criar ou abrir o arquivo e csv.writer() para preparar a escrita. Use um laço for para percorrer a lista e writerow() para salvar cada registro em uma linha. Por fim, utilize close() para fechar o arquivo.
+No seu projeto, você pode criar dois arquivos: hospedagens.csv e gastos.csv, para armazenar os dados separadamente.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+prompt: arquivo = open("gastos.csv", "w", encoding="utf-8", newline="") assim ?
+
+resposta: Sim, está correto!
+- "gastos.csv": nome do arquivo.
+- "w": modo de escrita, que cria o arquivo ou substitui seu conteúdo anterior.
+- encoding="utf-8": permite salvar caracteres com acentos.
+- newline="": evita linhas vazias extras.
+Agora, utilize csv.writer(arquivo) para preparar a escrita dos dados.
+---------------------------------------------------------------------------------------------------------------------------
+prompt: def cadastrar_hospedagem(hospedagens):
+    nome = input("Digite o nome do hotel: ")
+    endereco = input("Digite o endereço do hotel: ")
+    diaria = float(input("Digite o valor da diária: "))
+    quantidade_dias = int(input("Digite a quantidade de dias: "))
+    total = diaria * quantidade_dias
+
+    hospedagem = [nome, endereco, diaria, quantidade_dias, total]
+    hospedagens.append(hospedagem)
+
+    print("Hospedagem cadastrada com sucesso!")
+    print("Hotel:", nome)
+    print("Endereço:", endereco)
+    print("Valor total: R$", total)
+
+
+def registrar_gasto(gastos):
+    descricao = input("Digite a descrição do gasto: ")
+    categoria = input("Digite a categoria: ")
+    valor = float(input("Digite o valor do gasto: R$ "))
+
+    gasto = [descricao, categoria, valor]
+    gastos.append(gasto)
+
+    print("Gasto registrado com sucesso!")
+    print("Descrição:", descricao)
+    print("Categoria:", categoria)
+    print("Valor: R$", valor)
+
+def calcular_total(hospedagens, gastos):
+    total = 0
+
+    for hospedagem in hospedagens:
+        total = total + hospedagem[4]
+
+    for gasto in gastos:
+        total = total + gasto[2]
+
+    print("Total de gastos: R$", total)
+
+    return total
+
+def consultar_orcamento(total):
+    orcamento = float(input("Digite o orçamento inicial da viagem: R$ "))
+
+    disponivel = orcamento - total
+
+    print("Orçamento inicial: R$", orcamento)
+    print("Total gasto: R$", total)
+    print("Orçamento disponível: R$", disponivel)
+
+    if disponivel < 0:
+        print("Você ultrapassou o orçamento!")
+    elif disponivel == 0:
+        print("Você atingiu o limite do orçamento!")
+    else:
+        print("Você ainda tem dinheiro disponível!")
+
+def salvar_dados(hospedagens, gastos):
+    arquivo = open("hospedagens.csv", "w", encoding="utf-8", newline="")
+    escritor = csv.writer(arquivo) 
+
+    for hospedagem in hospedagens:
+        escritor.writerow(hospedagem)
+        
+    arquivo.close()
+
+    arquivo = open("gastos.csv", "w", encoding="utf-8", newline="")
+    escritor = csv.writer(arquivo)
+
+    for gasto in gastos:
+        escritor.writerow(gasto)
+
+    arquivo.close()
+
+    print("Dados salvos com sucesso!")
+
+
+hospedagens = []
+gastos = []
+cadastrar_hospedagem(hospedagens)
+registrar_gasto(gastos)
+total = calcular_total(hospedagens, gastos)
+consultar_orcamento(total)
+salvar_dados(hospedagens, gastos)
+corrija
+
+resposta: O principal erro do seu código é que você esqueceu de importar a biblioteca csv. Sem ela, o programa apresentará um NameError ao executar csv.writer(arquivo).
+Adicione na primeira linha do código:
+import csv
+O restante do código está correto para a proposta atual. As funções, os cálculos, os índices das listas e a estrutura condicional estão adequados.
+Apenas lembre que o modo "w" substitui os dados anteriores dos arquivos CSV a cada execução. Não é necessário alterá-lo caso esse seja o comportamento desejado.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
