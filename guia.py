@@ -100,7 +100,40 @@ def excluir_atracao():
 
     print("Atração não encontrada.")
 
-listar_atracoes()
+def main():
+    while True:
+        print("\n===== MENU DE ATRAÇÕES =====")
+        print("1 - Cadastrar atração")
+        print("2 - Listar atrações")
+        print("3 - Pesquisar atração")
+        print("4 - Filtrar por categoria")
+        print("5 - Consultar preço")
+        print("6 - Editar atração")
+        print("7 - Excluir atração")
+        print("0 - Voltar")
+
+        opcao = input("Escolha uma opção: ")
+
+        if opcao == "1":
+            cadastrar_atracao()
+        elif opcao == "2":
+            listar_atracoes()
+        elif opcao == "3":
+            pesquisar_atracao()
+        elif opcao == "4":
+            filtrar_por_categoria()
+        elif opcao == "5":
+            consultar_preco()
+        elif opcao == "6":
+            editar_atracao()
+        elif opcao == "7":
+            excluir_atracao()
+        elif opcao == "0":
+            break
+        else:
+            print("Opção inválida!")
+
+main()
 
 
 
