@@ -1,5 +1,9 @@
+import lib
+import os
 
 viagens = []
+ARQUIVO = "viagens.csv"
+
 
 def menu_principal():
     while True:
@@ -7,7 +11,10 @@ def menu_principal():
         print("1 - Cadastrar viagem")
         print("2 - Consultar viagens")
         print("3 - Editar viagem")
-        print("4 - Sair")
+        print("4 - Excluir viagem")
+        print("5 - Salvar viagens")
+        print("6 - Recuperar viagens")
+        print("7 - Sair")
         print("============================================")
 
         opcao = input("Escolha uma opção: ")
@@ -19,6 +26,12 @@ def menu_principal():
         elif opcao == "3":
             editar_viagem()
         elif opcao == "4":
+            excluir_viagem()
+        elif opcao == "5":
+            salvar_viagens()
+        elif opcao == "6":
+            recuperar_viagens()
+        elif opcao == "7":
             print("Programa encerrado. Até mais!")
             break
         else:
@@ -41,14 +54,20 @@ def cadastrar_viagem():
         print("As datas não podem ficar vazias!")
         return
 
+    if viagens:
+        novo_id = max(viagem["id"] for viagem in viagens) + 1
+    else:
+        novo_id = 1
+
     viagem = {
-        "id": len(viagens) + 1,
+        "id": novo_id,
         "destino": destino,
         "data_ida": data_ida,
         "data_volta": data_volta
     }
 
     viagens.append(viagem)
+    salvar_viagens()
 
     print("\nViagem cadastrada com sucesso!")
 
@@ -68,6 +87,7 @@ def consultar_viagens():
         print("Data de volta:", viagem["data_volta"])
 
     print("-----------------------------------------")
+
 
 def editar_viagem():
     print("\n========== EDITAR VIAGEM ==========")
@@ -89,17 +109,9 @@ def editar_viagem():
 
             print("\nDeixe vazio o campo que não deseja alterar.")
 
-            novo_destino = input(
-                "Novo destino: "
-            ).strip()
-
-            nova_ida = input(
-                "Nova data de ida: "
-            ).strip()
-
-            nova_volta = input(
-                "Nova data de volta: "
-            ).strip()
+            novo_destino = input("Novo destino: ").strip()
+            nova_ida = input("Nova data de ida: ").strip()
+            nova_volta = input("Nova data de volta: ").strip()
 
             if novo_destino != "":
                 viagem["destino"] = novo_destino
@@ -110,10 +122,89 @@ def editar_viagem():
             if nova_volta != "":
                 viagem["data_volta"] = nova_volta
 
+            salvar_viagens()
             print("\nViagem atualizada com sucesso!")
             return
 
     print("Viagem não encontrada!")
 
 
-menu_principal()
+def excluir_viagem():
+    print("\n========== EXCLUIR VIAGEM ==========")
+
+    if len(viagens) == 0:
+        print("Não existem viagens para excluir.")
+        return
+
+    consultar_viagens()
+
+    try:
+        codigo = int(input("\nDigite o código da viagem que deseja excluir: "))
+    except ValueError:
+        print("Digite um código válido!")
+        return
+
+    for viagem in viagens:
+        if viagem["id"] == codigo:
+            viagens.remove(viagem)
+            salvar_viagens()
+            print("\nViagem excluída com sucesso!")
+            return
+
+    print("Viagem não encontrada!")
+
+
+def salvar_viagens():
+    dados = []
+
+    for viagem in viagens:
+        dados.append([
+            viagem["id"],
+            viagem["destino"],
+            viagem["data_ida"],
+            viagem["data_volta"]
+        ])
+
+    try:
+        lib.salvar_dados(ARQUIVO, dados)
+        print("\nViagens salvas com sucesso!")
+
+    except OSError:
+        print("Erro ao salvar as viagens!")
+
+
+def recuperar_viagens():
+    global viagens
+
+    print("\n========== RECUPERAR VIAGENS ==========")
+
+    caminho = os.path.join(os.path.dirname(__file__), ARQUIVO)
+
+    if not os.path.exists(caminho):
+        print("Nenhum arquivo de viagens encontrado.")
+        return
+
+    try:
+        dados = lib.carregar_dados(ARQUIVO)
+        registros = []
+
+        for dado in dados:
+            viagem = {
+                "id": int(dado[0]),
+                "destino": dado[1],
+                "data_ida": dado[2],
+                "data_volta": dado[3]
+            }
+
+            registros.append(viagem)
+
+        viagens = registros
+        print("Viagens recuperadas com sucesso!")
+
+    except (OSError, ValueError, IndexError):
+        print("Não foi possível recuperar as viagens.")
+
+
+if __name__ == "__main__":
+    recuperar_viagens()
+    menu_principal()
