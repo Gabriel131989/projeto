@@ -100,5 +100,7 @@ def excluir_atracao():
 
     print("Atração não encontrada.")
 
+listar_atracoes()
+
 
 
