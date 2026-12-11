@@ -1,5 +1,6 @@
 import lib
 import os
+import style
 
 viagens = []
 ARQUIVO = "viagens.csv"
@@ -7,7 +8,7 @@ ARQUIVO = "viagens.csv"
 
 def menu_principal():
     while True:
-        print("\n========== ORGANIZADOR DE VIAGENS ==========")
+        print("\nORGANIZADOR DE VIAGENS")
         print("1 - Cadastrar viagem")
         print("2 - Consultar viagens")
         print("3 - Editar viagem")
@@ -15,7 +16,6 @@ def menu_principal():
         print("5 - Salvar viagens")
         print("6 - Recuperar viagens")
         print("7 - Sair")
-        print("============================================")
 
         opcao = input("Escolha uma opção: ")
 
@@ -39,7 +39,7 @@ def menu_principal():
 
 
 def cadastrar_viagem():
-    print("\n========== CADASTRAR VIAGEM ==========")
+    print("\nCADASTRAR VIAGEM")
 
     destino = input("Digite o destino da viagem: ").strip()
 
@@ -73,7 +73,7 @@ def cadastrar_viagem():
 
 
 def consultar_viagens():
-    print("\n========== VIAGENS CADASTRADAS ==========")
+    print("\nVIAGENS CADASTRADAS")
 
     if len(viagens) == 0:
         print("Nenhuma viagem cadastrada.")

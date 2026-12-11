@@ -158,3 +158,48 @@ def carregar_registros():
         gasto[2] = float(gasto[2])
 
     return hospedagens, gastos
+
+hospedagens, gastos = carregar_registros()
+
+while True:
+    print("\nPLANEJAMENTO FINANCEIRO")
+    print("1 - Cadastrar hospedagem")
+    print("2 - Registrar gasto")
+    print("3 - Listar registros")
+    print("4 - Editar hospedagem")
+    print("5 - Excluir hospedagem")
+    print("6 - Editar gasto")
+    print("7 - Excluir gasto")
+    print("8 - Calcular total")
+    print("9 - Consultar orçamento")
+    print("10 - Salvar dados")
+    print("11 - Voltar")
+
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        cadastrar_hospedagem(hospedagens)
+    elif opcao == "2":
+        registrar_gasto(gastos)
+    elif opcao == "3":
+        listar_registros(hospedagens, gastos)
+    elif opcao == "4":
+        editar_hospedagem(hospedagens)
+    elif opcao == "5":
+        excluir_hospedagem(hospedagens)
+    elif opcao == "6":
+        editar_gasto(gastos)
+    elif opcao == "7":
+        excluir_gasto(gastos)
+    elif opcao == "8":
+        calcular_total(hospedagens, gastos)
+    elif opcao == "9":
+        total = calcular_total(hospedagens, gastos)
+        consultar_orcamento(total)
+    elif opcao == "10":
+        salvar_dados(hospedagens, gastos)
+    elif opcao == "11":
+        salvar_dados(hospedagens, gastos)
+        break
+    else:
+        print("Opção inválida")

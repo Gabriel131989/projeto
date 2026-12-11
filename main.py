@@ -1,14 +1,14 @@
 import subprocess
 import sys
 import os
-import estilo
+import projeto.style as style
 
 pasta = os.path.dirname(os.path.abspath(__file__))
 
 
 def menu_principal():
     while True:
-        estilo.mostrar_menu()
+        style.mostrar_menu()
 
         opcao = input("Escolha uma opção: ").strip().lstrip("0")
 
@@ -22,11 +22,11 @@ def menu_principal():
             subprocess.run([sys.executable, "financeiro.py"], cwd=pasta)
 
         elif opcao == "4":
-            estilo.mostrar_sucesso("Programa encerrado. Até mais!")
+            style.mostrar_sucesso("Programa encerrado. Até mais!")
             break
 
         else:
-            estilo.mostrar_erro("Opção inválida! Tente novamente.")
+            style.mostrar_erro("Opção inválida! Tente novamente.")
 
 
 if __name__ == "__main__":

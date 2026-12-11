@@ -1,4 +1,5 @@
 import lib
+import style
 atracoes = lib.carregar_dados("atracoes.csv")
 def cadastrar_atracao():
     nome = input("Digite o nome da atração: ")
