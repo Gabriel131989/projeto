@@ -1,93 +1,104 @@
 import lib
 import style
+
 atracoes = lib.carregar_dados("atracoes.csv")
+
 def cadastrar_atracao():
     nome = input("Digite o nome da atração: ")
     descricao = input("Digite a descrição da atração: ")
     localizacao = input("Digite a localização: ")
     horario = input("Digite o horário de funcionamento: ")
-    categoria = input("Digite a categoria da atraçâo: ")
-    preco = input("Digite o preço da atraçâo: ")
+    categoria = input("Digite a categoria da atração: ")
+    preco = input("Digite o preço da atração: ")
 
-    atracao = [nome,descricao,localizacao,horario,categoria,preco]
+    atracao = [nome, descricao, localizacao, horario, categoria, preco]
+
     atracoes.append(atracao)
     lib.salvar_dados("atracoes.csv", atracoes)
+
     print("Atração cadastrada com sucesso!")
-    return atracoes
+
 
 def listar_atracoes():
     if len(atracoes) == 0:
-        print("Nenhuma atraçâo cadastrada.")
+        print("Nenhuma atração cadastrada.")
     else:
-        print("----------------")
         for atracao in atracoes:
-            print("nome", atracao[0])
-            print("Descriçâo:", atracao[1])
-            print("Localizaçâo:", atracao[2])
-            print("Horário de funcionamento:", atracao[3])
+            print("\nNome:", atracao[0])
+            print("Descrição:", atracao[1])
+            print("Localização:", atracao[2])
+            print("Horário:", atracao[3])
             print("Categoria:", atracao[4])
-            print("preço:", atracao[5])
+            print("Preço:", atracao[5])
+
+
 def pesquisar_atracao():
-    nome_pesquisa = input("Digite o nome da atração que deseja pesquisar:")
+    nome = input("Digite o nome da atração: ")
     encontrada = False
+
     for atracao in atracoes:
-        if atracao[0].lower() == nome_pesquisa.lower():
-            print("Atração encontrada:")
-            print("nome", atracao[0])
-            print("Descriçâo:", atracao[1])
-            print("Localizaçâo:", atracao[2])
-            print("Horário de funcionamento:", atracao[3])
+        if atracao[0].lower() == nome.lower():
+            print("Nome:", atracao[0])
+            print("Descrição:", atracao[1])
+            print("Localização:", atracao[2])
+            print("Horário:", atracao[3])
             print("Categoria:", atracao[4])
-            print("preço:", atracao[5])
+            print("Preço:", atracao[5])
             encontrada = True
             break
+
     if not encontrada:
-        print("Atração não encontrada.")
+        print("Atração não encontrada!")
+
 
 def filtrar_por_categoria():
-    categoria = input("Digite a categoria que deseja filtrar:")
-    encontrou = False
+    categoria = input("Digite a categoria: ")
+    encontrada = False
 
     for atracao in atracoes:
         if atracao[4].lower() == categoria.lower():
-            print("Atração:", atracao[0])
+            print("Nome:", atracao[0])
             print("Localização:", atracao[2])
             print("Preço:", atracao[5])
-            encontrou = True
+            encontrada = True
 
-    if encontrou == False:
+    if not encontrada:
         print("Nenhuma atração encontrada nessa categoria.")
 
 
 def consultar_preco():
-    nome_pesquisa = input("Digite o nome da atração: ")
-    encontrou = False
+    nome = input("Digite o nome da atração: ")
+    encontrada = False
 
     for atracao in atracoes:
-        if atracao[0].lower() == nome_pesquisa.lower():
-            print("Preço da atração:", atracao[5])
-            encontrou = True
+        if atracao[0].lower() == nome.lower():
+            print("Preço:", atracao[5])
+            encontrada = True
             break
 
-    if encontrou == False:
-        print("Atração não encontrada.")
+    if not encontrada:
+        print("Atração não encontrada!")
+
 
 def editar_atracao():
-    nome_pesquisa = input("Digite o nome da atração que deseja editar:")
+    nome = input("Digite o nome da atração que deseja editar: ")
+
     for atracao in atracoes:
-        if atracao[0].lower() == nome_pesquisa.lower():
-             atracao[0] = input("Novo nome: ")
-             atracao[1] = input("Nova descrição: ")
-             atracao[2] = input("Nova localização: ")
-             atracao[3] = input("Novo horário: ")
-             atracao[4] = input("Nova categoria: ")
-             atracao[5] = input("Novo preço: ")
+        if atracao[0].lower() == nome.lower():
+            atracao[0] = input("Novo nome: ")
+            atracao[1] = input("Nova descrição: ")
+            atracao[2] = input("Nova localização: ")
+            atracao[3] = input("Novo horário: ")
+            atracao[4] = input("Nova categoria: ")
+            atracao[5] = input("Novo preço: ")
 
-             lib.salvar_dados("atracoes.csv", atracoes)
-             print("Atração atualizada com sucesso!")
-        return
+            lib.salvar_dados("atracoes.csv", atracoes)
 
-        print("Atração não encontrada.")
+            print("Atração atualizada com sucesso!")
+            return
+
+    print("Atração não encontrada!")
+
 
 def excluir_atracao():
     nome = input("Digite o nome da atração que deseja excluir: ")
@@ -96,22 +107,27 @@ def excluir_atracao():
         if atracao[0].lower() == nome.lower():
             atracoes.remove(atracao)
             lib.salvar_dados("atracoes.csv", atracoes)
+
             print("Atração excluída com sucesso!")
             return
 
-    print("Atração não encontrada.")
+    print("Atração não encontrada!")
+
 
 def main():
     while True:
-        print("\n===== MENU DE ATRAÇÕES =====")
-        print("1 - Cadastrar atração")
-        print("2 - Listar atrações")
-        print("3 - Pesquisar atração")
-        print("4 - Filtrar por categoria")
-        print("5 - Consultar preço")
-        print("6 - Editar atração")
-        print("7 - Excluir atração")
-        print("0 - Voltar")
+        style.console.rule("[bold cyan]GUIA TURÍSTICO")
+
+        style.console.print("1 - Cadastrar atração", style="cyan")
+        style.console.print("2 - Listar atrações", style="cyan")
+        style.console.print("3 - Pesquisar atração", style="cyan")
+        style.console.print("4 - Filtrar por categoria", style="cyan")
+        style.console.print("5 - Consultar preço", style="cyan")
+        style.console.print("6 - Editar atração", style="cyan")
+        style.console.print("7 - Excluir atração", style="cyan")
+        style.console.print("0 - Voltar", style="red")
+
+        style.divisoria()
 
         opcao = input("Escolha uma opção: ")
 
@@ -134,7 +150,9 @@ def main():
         else:
             print("Opção inválida!")
 
-main()
+
+if __name__ == "__main__":
+    main()
 
 
 

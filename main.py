@@ -1,7 +1,7 @@
 import subprocess
 import sys
 import os
-import projeto.style as style
+import style
 
 pasta = os.path.dirname(os.path.abspath(__file__))
 

@@ -1,5 +1,6 @@
 import csv
 import lib
+import style
 
 def cadastrar_hospedagem(hospedagens):
     nome = input("Digite o nome do hotel:")
@@ -162,18 +163,21 @@ def carregar_registros():
 hospedagens, gastos = carregar_registros()
 
 while True:
-    print("\nPLANEJAMENTO FINANCEIRO")
-    print("1 - Cadastrar hospedagem")
-    print("2 - Registrar gasto")
-    print("3 - Listar registros")
-    print("4 - Editar hospedagem")
-    print("5 - Excluir hospedagem")
-    print("6 - Editar gasto")
-    print("7 - Excluir gasto")
-    print("8 - Calcular total")
-    print("9 - Consultar orçamento")
-    print("10 - Salvar dados")
-    print("11 - Voltar")
+    style.console.rule("[bold cyan]PLANEJAMENTO FINANCEIRO")
+
+    style.console.print("1 - Cadastrar hospedagem", style="cyan")
+    style.console.print("2 - Registrar gasto", style="cyan")
+    style.console.print("3 - Listar registros", style="cyan")
+    style.console.print("4 - Editar hospedagem", style="cyan")
+    style.console.print("5 - Excluir hospedagem", style="cyan")
+    style.console.print("6 - Editar gasto", style="cyan")
+    style.console.print("7 - Excluir gasto", style="cyan")
+    style.console.print("8 - Calcular total", style="cyan")
+    style.console.print("9 - Consultar orçamento", style="cyan")
+    style.console.print("10 - Salvar dados", style="cyan")
+    style.console.print("11 - Voltar", style="red")
+
+    style.divisoria()
 
     opcao = input("Escolha uma opção: ")
 
