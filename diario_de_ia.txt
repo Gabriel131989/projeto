@@ -1,0 +1,66 @@
+Aluna: Alessa Vitoria Holanda Silva
+
+Projeto: Organizador de Viagens
+
+Tema: Orientações sobre atrações turísticas
+
+Data: 10/12/2026
+
+1. CADASTRO DE ATRAÇÕES
+Prompt enviado:
+
+Como posso criar uma função para cadastrar atrações turísticas, solicitando nome, descrição, localização e horário de funcionamento?
+
+Resposta da IA:
+
+Podemos criar uma função chamada cadastrar_atracao(). Dentro dela, utilizamos input() para receber as informações e append() para adicionar cada atração à lista.
+2. LISTAGEM DE ATRAÇÕES
+Prompt enviado:
+
+Como faço para mostrar todas as atrações que foram cadastradas?
+
+Resposta da IA:
+
+Podemos utilizar um laço for para percorrer a lista de atrações. Assim, o programa consegue apresentar todas as informações cadastradas.
+3. PESQUISA DE ATRAÇÕES
+Prompt enviado:
+
+Como posso pesquisar uma atração pelo nome ou pela cidade?
+
+Resposta da IA:
+
+Podemos criar uma função que solicita o nome ou a cidade desejada e utiliza um laço for para procurar essas informações na lista. Quando encontrar uma correspondência, o programa apresenta os dados da atração.
+4. FILTRAGEM POR CATEGORIA
+Prompt enviado:
+
+Como posso filtrar as atrações de acordo com suas categorias?
+
+Resposta da IA:
+
+Podemos utilizar uma condição if para comparar a categoria escolhida pelo usuário com a categoria das atrações cadastradas. Dessa forma, são apresentadas apenas as atrações que correspondem à pesquisa.
+5. ADICIONAR NOVAS INFORMAÇÕES
+Prompt enviado:
+
+Onde posso acrescentar mais informações no cadastro das atrações, como praias, pontos turísticos e outros locais?
+
+Resposta da IA:
+
+Podemos adicionar novos campos dentro da função cadastrar_atracao(), permitindo que o usuário informe mais detalhes sobre cada local. Também podemos cadastrar diferentes tipos de atrações, como praias e pontos turísticos.
+6. ORGANIZAÇÃO DO CÓDIGO
+Prompt enviado:
+
+Como posso organizar melhor meu código para deixar as funções de cadastro, listagem, pesquisa e filtragem separadas?
+
+Resposta da IA:
+
+Podemos criar uma função para cada funcionalidade. Assim, o código fica mais organizado, fácil de entender e de modificar quando for necessário acrescentar novas opções.
+7. UTILIZAÇÃO DO LOWER()
+Prompt enviado:
+
+Como posso utilizar o lower() para facilitar a pesquisa de atrações, mesmo quando o usuário digitar letras maiúsculas ou minúsculas?
+
+Resposta da IA:
+
+O método lower() transforma todas as letras de um texto em minúsculas. Ele pode ser utilizado na pesquisa para comparar os nomes das atrações sem que a diferença entre letras maiúsculas e minúsculas atrapalhe o resultado.
+
+Por exemplo, "Praia" e "PRAIA" serão comparados como "praia".
