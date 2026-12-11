@@ -1,7 +1,5 @@
-
-from projetointpro import menu_principal as menu_viagens
-from guia import menu_guia
-from financeiro import menu_financeiro
+import subprocess
+import sys
 
 
 def menu_principal():
@@ -16,13 +14,13 @@ def menu_principal():
         opcao = input("Escolha uma opção: ")
 
         if opcao == "1":
-            menu_viagens()
+            subprocess.run([sys.executable, "projetointpro.py"])
 
         elif opcao == "2":
-            menu_guia()
+            subprocess.run([sys.executable, "guia.py"])
 
         elif opcao == "3":
-            menu_financeiro()
+            subprocess.run([sys.executable, "financeiro.py"])
 
         elif opcao == "4":
             print("Programa encerrado. Até mais!")
