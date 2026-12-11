@@ -1,0 +1,77 @@
+
+DIÁRIO DE USO DE IA – PROJETO DE INTRODUÇÃO À PROGRAMAÇÃO
+
+Aluno: Gabriel Fernandes Silva
+Projeto: Organizador de Viagens
+Data: 10/12/2026
+
+
+1. CADASTRO DE VIAGENS UTILIZANDO LISTAS E DICIONÁRIOS
+
+Prompt enviado:
+
+Como posso cadastrar viagens utilizando listas e dicionários em Python, armazenando o destino, a data de ida e a data de volta?
+
+Resposta da IA:
+
+Para cadastrar viagens, você pode criar uma lista vazia para armazenar os registros. Depois, utilize input() para solicitar as informações ao usuário e organize os dados em um dicionário.
+
+Cada viagem pode conter informações como ID, destino, data de ida e data de volta. Utilize append() para adicionar o dicionário à lista principal.
+
+
+2. UTILIZAÇÃO DE TRY E EXCEPT
+
+Prompt enviado:
+
+Como posso evitar que o programa apresente um erro quando o usuário digitar letras em vez de números ao informar o código da viagem que deseja editar?
+
+Resposta da IA:
+
+Para resolver esse problema, é necessário utilizar o try e o except em Python.
+
+O try permite executar um código que pode apresentar algum erro. Nesse caso, ele é utilizado junto com int() para transformar o código digitado pelo usuário em um número inteiro.
+
+Caso o usuário digite letras ou outro valor que não possa ser convertido em número, acontece um erro chamado ValueError. Para tratar esse erro, utilizamos o except ValueError, que apresenta uma mensagem informando que o código é inválido, sem interromper a execução do programa.
+
+Como utilizei no projeto:
+
+Utilizei essa estrutura dentro da função editar_viagem(), no momento em que o usuário informa o código da viagem que deseja modificar.
+
+try:
+    codigo = int(input("\nDigite o código da viagem que deseja editar: "))
+except ValueError:
+    print("Digite um código válido!")
+    return
+
+Dessa forma, se o usuário digitar letras em vez de números, o programa apresenta uma mensagem de erro e retorna ao menu, sem ser encerrado inesperadamente.
+
+
+3. EDIÇÃO DE VIAGENS CADASTRADAS
+
+Prompt enviado:
+
+Como faço para localizar uma viagem pelo seu ID dentro de uma lista de dicionários e atualizar as informações cadastradas?
+
+Resposta da IA:
+
+Primeiro, utilize um laço for para percorrer a lista de viagens. Dentro dele, compare o ID informado pelo usuário com o ID de cada viagem cadastrada.
+
+Quando encontrar a viagem correspondente, basta acessar as chaves do dicionário e atribuir os novos valores aos campos desejados, como destino, data de ida e data de volta.
+
+
+4. ORGANIZAÇÃO DAS FUNÇÕES DO PROGRAMA
+
+Prompt enviado:
+
+Como posso organizar meu código Python em funções diferentes para cadastrar, consultar e editar viagens, mantendo o programa mais organizado?
+
+Resposta da IA:
+
+Uma forma de organizar o programa é separar cada funcionalidade em uma função. Assim, podemos criar uma função para cadastrar viagens, outra para consultar os registros e outra para editar as informações.
+
+Também podemos criar uma função principal para exibir o menu e chamar cada funcionalidade de acordo com a opção escolhida pelo usuário.
+
+Essa organização facilita a leitura do código, evita repetições e torna a manutenção do programa mais simples.
+
+
+Observação: A IA foi utilizada como apoio durante o desenvolvimento do projeto, principalmente para compreender algumas estruturas da linguagem Python e tratar erros.
