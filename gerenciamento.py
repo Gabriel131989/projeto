@@ -8,14 +8,17 @@ ARQUIVO = "viagens.csv"
 
 def menu_principal():
     while True:
-        print("\nORGANIZADOR DE VIAGENS")
-        print("1 - Cadastrar viagem")
-        print("2 - Consultar viagens")
-        print("3 - Editar viagem")
-        print("4 - Excluir viagem")
-        print("5 - Salvar viagens")
-        print("6 - Recuperar viagens")
-        print("7 - Sair")
+        style.console.rule("[bold cyan]GERENCIAMENTO DE VIAGENS")
+
+        style.console.print("1 - Cadastrar viagem", style="cyan")
+        style.console.print("2 - Consultar viagens", style="cyan")
+        style.console.print("3 - Editar viagem", style="cyan")
+        style.console.print("4 - Excluir viagem", style="cyan")
+        style.console.print("5 - Salvar viagens", style="cyan")
+        style.console.print("6 - Recuperar viagens", style="cyan")
+        style.console.print("7 - Sair", style="red")
+
+        style.divisoria()
 
         opcao = input("Escolha uma opção: ")
 
