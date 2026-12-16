@@ -150,6 +150,9 @@ def carregar_registros():
     hospedagens = lib.carregar_dados("hospedagens.csv")
     gastos = lib.carregar_dados("gastos.csv")
 
+    hospedagens = [h for h in hospedagens if len(h) == 5]
+    gastos = [g for g in gastos if len(g) == 3]
+
     for hospedagem in hospedagens:
         hospedagem[2] = float(hospedagem[2])
         hospedagem[3] = int(hospedagem[3])
@@ -174,8 +177,7 @@ while True:
     style.console.print("7 - Excluir gasto", style="cyan")
     style.console.print("8 - Calcular total", style="cyan")
     style.console.print("9 - Consultar orçamento", style="cyan")
-    style.console.print("10 - Salvar dados", style="cyan")
-    style.console.print("11 - Voltar", style="red")
+    style.console.print("10 - Voltar", style="red")
 
     style.divisoria()
 
@@ -183,26 +185,30 @@ while True:
 
     if opcao == "1":
         cadastrar_hospedagem(hospedagens)
+        salvar_dados(hospedagens, gastos)
     elif opcao == "2":
         registrar_gasto(gastos)
+        salvar_dados(hospedagens, gastos)
     elif opcao == "3":
         listar_registros(hospedagens, gastos)
     elif opcao == "4":
         editar_hospedagem(hospedagens)
+        salvar_dados(hospedagens, gastos)
     elif opcao == "5":
         excluir_hospedagem(hospedagens)
+        salvar_dados(hospedagens, gastos)
     elif opcao == "6":
         editar_gasto(gastos)
+        salvar_dados(hospedagens, gastos)
     elif opcao == "7":
         excluir_gasto(gastos)
+        salvar_dados(hospedagens, gastos)    
     elif opcao == "8":
         calcular_total(hospedagens, gastos)
     elif opcao == "9":
         total = calcular_total(hospedagens, gastos)
         consultar_orcamento(total)
     elif opcao == "10":
-        salvar_dados(hospedagens, gastos)
-    elif opcao == "11":
         salvar_dados(hospedagens, gastos)
         break
     else:

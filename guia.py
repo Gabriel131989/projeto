@@ -1,6 +1,6 @@
-import lib
+import csv
 import style
-
+import lib
 atracoes = lib.carregar_dados("atracoes.csv")
 
 def cadastrar_atracao():

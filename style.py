@@ -13,7 +13,6 @@ def mostrar_menu():
 
     divisoria()
 
-
 def mostrar_sucesso(mensagem):
     console.print(mensagem, style="green")
 
